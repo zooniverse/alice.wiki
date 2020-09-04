@@ -71,7 +71,7 @@ Now, let's see what happens when we rearrange these pages:
 ![Filmstrip Viewer rearrange](https://user-images.githubusercontent.com/14099077/92280932-26c81600-eec0-11ea-82cf-45dd1ef7ab3e.gif)  
 Here, the pages were rearranged. However, the black border around the first two pages disappeared because `frame0` was split into two distinct frames. 
 
-The `frame_order` is now `['frame0', `frame1`, `frame0.1`]`. Why?
+The `frame_order` is now `['frame0', 'frame1', 'frame0.1']`. Why?
 
 The `frame_order` array is used to determine the order of pages and slopes. If `frame0` contained two separate slope values that are now divided by `frame1`, we have no choice but to separate them with a separate `frame0.1` key. 
 
