@@ -1,4 +1,8 @@
-Welcome to ALICE! This project was born out of the desire for researchers to edit transcriptions after they have seen a number of classifications and been retired by Panoptes. More detailed information can be gleaned from the [official docs](https://alice.zooniverse.org/about) on the site itself, which gives a rundown over all the ALICE features. There's also a good bit of developer and project info in the [Google Docs](https://drive.google.com/open?id=1QUf5e1lwcGp-mH6G0v_V657ekaXNrvL5).
+Welcome to ALICE!  
+
+[TOVE](https://github.com/zooniverse/tove) - backend for this project
+
+This project was born out of the desire for researchers to edit transcriptions after they have seen a number of classifications and been retired by Panoptes. More detailed information can be gleaned from the [official docs](https://alice.zooniverse.org/about) on the site itself, which gives a rundown over all the ALICE features. There's also a good bit of developer and project info in the [Google Docs](https://drive.google.com/open?id=1QUf5e1lwcGp-mH6G0v_V657ekaXNrvL5).
 
 Most importantly, to get started viewing and editing projects within ALICE, users should be given roles on Panoptes for projects they'd like to view. The three roles available in ALICE are: admin, editor, and viewer. You can view [this store file](https://github.com/zooniverse/text-editor/blob/d3e0912aa5b411c172eff166826d6cbf7d893884/src/store/ProjectsStore.js) to see what Panoptes roles match to corresponding roles in ALICE. 
 
