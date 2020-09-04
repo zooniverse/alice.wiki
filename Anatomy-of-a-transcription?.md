@@ -73,7 +73,7 @@ Here, the pages were rearranged. However, the black border around the first two 
 
 The `frame_order` is now `['frame0', 'frame1', 'frame0.1']`. Why?
 
-The `frame_order` array is used to determine the order of pages and slopes. If `frame0` contained two separate slope values that are now divided by `frame1`, we have no choice but to separate them with a separate `frame0.1` key. 
+The `frame_order` array is used to determine the order of pages and slopes. If `frame0` contained two separate slope values that are now divided by `frame1`, we have no choice but to separate them with a separate `frame0.1` key. In this case, `frame0.1` means we are looking at the first page of the subject (0) and viewing transcriptions with a slope_label of 1.
 
 This above is why some parts of the code refer to a key on the `self.current.text` object as `frame0` or `frame0.1`. This is illustrated in the `currentKey` [view](https://github.com/zooniverse/text-editor/blob/master/src/store/TranscriptionsStore.js#L591) when we try to get the current text key using the full declaration `frame0.1` using the subject page number (0) and slope value (1). If that value exists on the `text` object, we know that is the active key. Otherwise, we should look at the `frame0` transcriptions.
 
