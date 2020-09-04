@@ -1,6 +1,6 @@
 Hands down, the most complicated part of this app is keeping track of how transcriptions change throughout the app and specifically in the `TranscriptionStore`. Before going over all of the actions in the `TranscriptionsStore`, I think it's important to understand the structure of a `Transcription` and how it changes by using the Editor.
 
-#### The Anatomy of a Transcription
+### The Anatomy of a Transcription
 I'd like to provide an overview of the `Transcription` model, as it appears in the app, and explain all attributes on that model. You can find the model defined [here](https://github.com/zooniverse/text-editor/blob/master/src/store/TranscriptionsStore.js#L25) in the code.
 
 `id: types.identifier`  
@@ -55,10 +55,25 @@ A timestamp value denoting the last time this transcription was updated. This va
 `updated_by: types.optional(types.string, '')`  
 A string denoting which user most recently edited this transcription. This value is set on the backend.
 
-#### Dividing a Transcription into pages and slopes
+### Dividing a Transcription into pages and slopes
 When a transcription first comes from Caesar into TOVE, then ALICE, it may contain several keys on the text object (eg: `frame0`, `frame1`, `frame2`, etc.). However, the [FilmstripViewer](https://projects.invisionapp.com/d/main#/console/17925240/371813754/preview) requires that frames can be divided into their respective slopes. 
 
 For example, `transcriptionStore.current.text.frame0` is an array of transcription lines. Some of those transcription lines may have `slope_label: 0`, others may have `slope_label: 1`, etc. Those would constitute two separate parts of the page. For example `slope_label: 0` may be a slope of zero degrees, and `slope_label: 1` may be a slope of 90 degrees. 
 
 There's a [function](https://github.com/zooniverse/text-editor/blob/master/src/store/TranscriptionsStore.js#L254) on the store to help divide these keys (`frame0`, `frame1`...) into their rightful slope divisions. It's important to consider how a transcription can be divided when rearranging keys. Consider the following example:
+
+![Simple Filmstrip Viewer](https://user-images.githubusercontent.com/14099077/92280891-1152ec00-eec0-11ea-8a34-7e0b5cc165fc.png)  
+This transcription has two frames (`frame0` and `frame1`). Noticing the black border around the first two thumbnails, you can tell `frame0` contains transcribed lines with two different `slope_labels`. Those slope labels correspond to a slope of zero and 180 degrees. `frame1` has one `slope_label` which corresponds to 10 degrees.
+
+The `frame_order` here is `['frame0', 'frame1']`
+
+Now, let's see what happens when we rearrange these pages:
+![Filmstrip Viewer rearrange](https://user-images.githubusercontent.com/14099077/92280932-26c81600-eec0-11ea-82cf-45dd1ef7ab3e.gif)  
+Here, the pages were rearranged. However, the black border around the first two pages disappeared because `frame0` was split into two distinct frames. 
+
+The `frame_order` is now `['frame0', `frame1`, `frame0.1`]`. Why?
+
+The `frame_order` array is used to determine the order of pages and slopes. If `frame0` contained two separate slope values that are now divided by `frame1`, we have no choice but to separate them with a separate `frame0.1` key. 
+
+This above is why some parts of the code refer to a key on the `self.current.text` object as `frame0` or `frame0.1`. This is illustrated in the `currentKey` [view](https://github.com/zooniverse/text-editor/blob/master/src/store/TranscriptionsStore.js#L591) when we try to get the current text key using the full declaration `frame0.1` using the subject page number (0) and slope value (1). If that value exists on the `text` object, we know that is the active key. Otherwise, we should look at the `frame0` transcriptions.
 
