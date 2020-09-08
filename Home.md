@@ -6,6 +6,5 @@ Welcome to the ALICE wiki!
 1. [What is the `undoManager`?](https://github.com/zooniverse/text-editor/wiki/What-is-the-undoManager%3F)
 1. [Anatomy of a Transcription](https://github.com/zooniverse/text-editor/wiki/Anatomy-of-a-Transcription)
 1. [Anatomy of a Reduction](https://github.com/zooniverse/text-editor/wiki/Anatomy-of-a-Reduction)
-1. Anatomy of the TranscriptionsStore
-1. What is happening in the `TranscriptionsStore`?
+1. [Anatomy of the TranscriptionsStore](https://github.com/zooniverse/text-editor/wiki/Anatomy-of-the-TranscriptionsStore)
 1. How are extracts and reductions merged?
