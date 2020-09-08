@@ -99,3 +99,91 @@ A cleaned up version of the `rawExtracts` after reconciling them with the reduct
 ```
 
 ### The TranscriptionsStore actions  
+As of September 8, 2020, these are the actions associated with the TranscriptionsStore.
+
+`function arrangeExtractsByUser()`  
+This function takes all of the raw extracts available and reorganizes them into an object with user ids as keys and each key containing an array of all extracts for that user. This is probably overkill, as each user _should_ only transcribe a subject once, but this would cover the use case (found often in staging) of one user transcribing a subject multiple times.
+
+`function afterAttach()`  
+This function attached a `reaction` event the the store. Whenever the `asyncState` is set to an error, set `showSaveTranscriptionError: true`. Otherwise, if all is ok and `asyncState` is ready, we can hide the transcription error since our PATCH was successful.
+
+`function addLine(index)`  
+Create a new `Reduction` line and attach it to the current page and slope label. We need to reset parsed extracts after all is done (self.setParsedExtracts) to account for the new line.
+
+`function changeIndex(index, slopeIndex)`  
+This happens when changing to a different page using the `FilmstripViewer`. Change to the new page image and the new `slopeIndex` we are looking at.
+
+`function checkForFlagUpdate()`  
+This function is necessary when flagging or unflagging an individual transcription line. We need to check if the entire transcription object should also be marked `flagged`.
+
+`const checkIfLocked = flow(function * checkIfLocked()`  
+Get the current transcription again from TOVE and check if it is locked by another user. This might seem a bit odd at first, but it serves one use case. Let's say a user leaves their computer for three hours when viewing transcription "123." Once the user returns after three hours, the frontend will need to ping TOVE again to see if a different user is currently viewing transcription "123." If so, the user who left for three hours will be locked out of viewing the transcription since their lock expired during the three hours they were away.
+
+`function createTranscription(transcription, last_modified = '')`  
+After selecting which transcription to view from TOVE, take that transcription response from TOVE, and transform/parse it into the Transcription model defined in ALICE.
+
+`function deleteCurrentLine()`  
+Remove the current active transcription line (open in the modal) from the transcription.
+
+`const reaggregateDBScan = flow(function * reaggregateDBScan(params)`  
+Redefine the current transcription based on the params defined in the DB Scan modal. These parameters will also be saved to TOVE.
+
+`const reaggregateOptics = flow(function * reaggregateOptics(params)`  
+Redefine the current transcription based on the params defined in the Optics modal. These parameters will also be saved to TOVE.
+
+`function redefineTranscription(reduction)`  
+After editing transcription settings using (`reaggregateDBScan` or `reaggregateOptics`), take the result from Caesar and create a new transcription in ALICE. Several items need to be redefined here, including reseting the `text` object completely and resetting the slope keys.
+
+`const fetchExtracts = flow(function * fetchExtracts(id)`  
+Get extracts for the current transcription from Caesar ,including the transcription reduction (data), user info (userId), and classification time (classificationAt). After getting these extracts, begin the magic of reconciling them with the current transcription (`self.arrangeExtractsByUser`, `self.getTranscriberInfo`, `self.setParsedExtracts`).
+
+`const fetchTranscriptions = function * fetchTranscriptions(page = 0, shouldReset = true)`  
+Get transcriptions from TOVE for a particular page. 
+
+`function getLastModified(response)`  
+Simple function to get the `last-modified` header from a response. This helps when PATCHing so TOVE knows the most recent time a transcription was modified (required for locking).
+
+`function getSlopeKeys(commitToHistory = true)`  
+As explained [here](https://github.com/zooniverse/text-editor/wiki/Anatomy-of-a-Transcription#dividing-a-transcription-into-pages-and-slopes) and as explained in the `transcriptionsStore.slopeKeys`, transcriptions can be viewed by their subject index and also the active slope index. This function goes through each frame in the `text` object and determines what slope labels would be available for each page. For example, the following `text` object:
+
+```
+  frame0: [{..., slope_label: 0}, {..., slope_label: 1}],
+  frame1: [{..., slope_label: 0}, {..., slope_label: 1}]
+```
+
+would return `['frame0.0', 'frame0.1', 'frame1.0', 'frame1.1']`. The function also needs to account for a situation where frames are split into separate keys, as illustrated in the [wiki](https://github.com/zooniverse/text-editor/wiki/Anatomy-of-a-Transcription#dividing-a-transcription-into-pages-and-slopes).
+
+`const getTranscriberInfo = flow(function * getTranscriberInfo(arrangedExtractsByUser)`  
+Take all user ids for individuals who transcribed this subject and get that user info from Panoptes. This is used mainly to get the user `display_name`.
+
+`function saveMostRecentPatch()`  
+
+`function enqueuePatch(query)`  
+
+`const patchTranscription = flow(function * patchTranscription(query)`  
+
+`function rearrangePages(keys)`  
+
+`function reset()`  
+
+`const retrieveTranscriptions = flow(function * retrieveTranscriptions(query)`  
+
+`function saveTranscription()`  
+
+`const selectTranscription = flow(function * selectTranscription(id = null)`  
+
+`function setActiveTranscription(id)`  
+
+`function setParsedExtracts(arrangedExtractsByUser, commitToHistory = true)`  
+
+`function setTextObject(newState)`  
+
+`function setTranscription(transcription)`  
+
+`function toggleError()`  
+
+`function undo()`  
+
+`const unlockTranscription = flow(function * unlockTranscription()`  
+
+`function updateApproval(isChecked)`  
