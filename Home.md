@@ -8,4 +8,4 @@ Welcome to the ALICE wiki!
 1. [Anatomy of a Reduction](https://github.com/zooniverse/text-editor/wiki/Anatomy-of-a-Reduction)
 1. [Anatomy of the TranscriptionsStore](https://github.com/zooniverse/text-editor/wiki/Anatomy-of-the-TranscriptionsStore)
 1. [What is happening in the TranscriptionsStore?](https://github.com/zooniverse/text-editor/wiki/Anatomy-of-the-TranscriptionsStore#the-transcriptionsstore-actions)
-1. How are extracts and reductions merged?
+1. [How are extracts and reductions merged?](https://github.com/zooniverse/text-editor/wiki/How-are-Extracts-and-Reductions-Merged%3F)
