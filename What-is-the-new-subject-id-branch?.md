@@ -1,4 +1,4 @@
-### What is the ["Temporary Fix to Pull Original Subjects for ASM"](https://github.com/zooniverse/text-editor/pull/167/files) branch?
+### What is the [Temporary Fix to Pull Original Subjects for ASM](https://github.com/zooniverse/text-editor/pull/167/files) pull request?
 
 **The issue**: ASM originally had two workflows: individual and collaborative, and both workflows contained the same subjects. However, we want the ability to test out the individual workflow on ALICE through our initial testing. The problem with this is that TOVE creates a new unique transcription based on Panoptes subject ids. This means we can't import the same subject from TOVE for the collaborative and individual workflows. 
 
