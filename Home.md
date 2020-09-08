@@ -8,3 +8,4 @@ Welcome to the ALICE wiki!
 1. Anatomy of a Reduction
 1. Anatomy of the TranscriptionStore
 1. What is happening in the `TranscriptionsStore`?
+1. How are extracts and reductions merged?
