@@ -9,4 +9,4 @@ Welcome to the ALICE wiki!
 1. [Anatomy of the TranscriptionsStore](https://github.com/zooniverse/text-editor/wiki/Anatomy-of-the-TranscriptionsStore)
 1. [What is happening in the TranscriptionsStore?](https://github.com/zooniverse/text-editor/wiki/Anatomy-of-the-TranscriptionsStore#the-transcriptionsstore-actions)
 1. [How are extracts and reductions merged?](https://github.com/zooniverse/text-editor/wiki/How-are-Extracts-and-Reductions-Merged%3F)
-1. [What is the `new-subject-id` branch?](https://github.com/zooniverse/text-editor/wiki/What-is-the-new-subject-id-branch%3F)
+1. [What is the `new-subject-id` branch? Why aren't subject images loading correctly?](https://github.com/zooniverse/text-editor/wiki/What-is-the-new-subject-id-branch%3F)
