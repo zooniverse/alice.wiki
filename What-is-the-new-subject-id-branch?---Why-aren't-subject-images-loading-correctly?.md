@@ -12,3 +12,11 @@ To try to solve this, we've copied over several transcriptions from the collabor
 Whenever I deploy ALICE to staging, I first begin by rebasing the `new-subject-id` branch to the latest master. Then I'll checkout into the `new-subject-id` branch and deploy staging from there. That way, the hacky fix described earlier will be in the staging version of the site. 
 
 The `new-subject-id` branch could probably be merged since it only uses the hack if we're viewing ASM, but I've since kept it unmerged as it's a bit of an awkward fix for a single use case. My hope is that we eventually won't need to use ASM staging so much for testing ALICE and we can eventually close the PR and delete the branch.
+
+### Ok, that's great, how do I fix it?
+You're likely seeing this issue because you deployed straight from `master`, which, in a perfect world, should work just fine. However, you need the hacky fix in the `new-subject-id` branch for subjects in the Anti-Slavery Manuscripts workflows to appear correctly. Give this a shot:
+
+1. Fetch the latest `master` and pull it to your local
+1. Checkout to the `new-subject-id` branch and rebase that with the master: `git rebase master` (from `new-subject-id` branch)
+1. Take care of any merge conflicts that may emerge. 
+1. `yarn deploy` (for production deployment) from the `new-subject-id` branch 
