@@ -18,11 +18,15 @@ In summary:
 
 The Zooniverse project must be set up as follows:
 - The project must have a transcription-type workflow.
-- The project must be registered on TOVE. _(❗ I have no idea how to do this, and this should be documented. @shaun.a.noordin)_
-- The project's transcription workflow(s) must have an "aggregation data" setup on Caesar. _(❗ I have a vague idea how to do this, and this should be documented too. @shaun.a.noordin)_
+- The project must be registered on TOVE. _(❗ I have no idea how to do this, and this should be documented. @shaunanoordin 20220822)_
+- The project's transcription workflow(s) must have an "aggregation data" setup on Caesar. _(❗ I have a vague idea how to do this, and this should be documented too. @shaunanoordin 20220822)_
+
+Note: you may want to see the [ALICE About/Help page](https://alice.zooniverse.org/about) and the [README](https://github.com/zooniverse/alice/blob/master/README.md) for additional info.
 
 The Zooniverse user must be set up as follows:
-- The user must be a **collaborator** on the project.
+- The user must be a _member_ of the project.
+  - If you're a developer try to be an **owner** of or **collaborator** on the project to access full functionality.
+  - (❗ At the moment, I'm not too clear on the differences between access levels. @shaunanoordin 20220822)
 
 For example, on _staging,_ we have the following test user + test project set up:
 - User `zootester1` is a collaborator on "Anti-Slavery Testing" (originally a test project for [Anti-Slavery Manuscripts](https://github.com/zooniverse/anti-slavery-manuscripts))
@@ -38,35 +42,75 @@ As mentioned, ALICE's functionality and features are organised by pages. The fol
 
 ### Home Page
 
-Path: (root)
-URL: https://local.zooniverse.org:3000/
+- Path: (root)
+- URL: https://local.zooniverse.org:3000/
 
-### About Page
+<img width="400" alt="Home page" src="https://user-images.githubusercontent.com/13952701/185999094-1d54cc9c-0c46-408a-a3be-52caece13d82.png" />
 
-Path: `/about`
-URL: https://local.zooniverse.org:3000/about
+The first page the user sees. Has some info about the project, and a login form.
+
+- Accessible to any user. (Note: if a non-logged in user tries to access a protected page, they get redirected here.)
+- ⚠️ **UI/UX QUIRK:** If you're already logged in, the home page STILL has a login form. There's no indication that you're logged in, because the app assumes you'll never navigate to the home page again after you've already logged in.
+
+### About/Help Page
+
+- Path: `/about`
+- URL: https://local.zooniverse.org:3000/about
+
+<img width="400" alt="About page" src="https://user-images.githubusercontent.com/13952701/185999200-edc98eb0-087b-49bc-bb82-ba7d485536a6.png" />
+
+Standard content page. Less a _"What's this website about?"_ page (despite the path name) and more a _"How do I use this website?"_ page.
+
+- Accessible to any user.
+- Accessible via top-right menu, under "HELP"
+- No notable functionality (i.e. nothing can break), but content should be checked to ensure it makes sense to the user.
 
 ### Projects Page
 
-path: `/projects`
-URL: https://local.zooniverse.org:3000/projects
+- Path: `/projects`
+- URL: https://local.zooniverse.org:3000/projects
+
+<img width="400" alt="Projects page" src="https://user-images.githubusercontent.com/13952701/185999396-848f607c-4817-4c56-b165-a160326e6582.png" />
+
+Index/listing page. Lists all projects belonging to the user.
+
+- 🔒 Protected page (logged-in users only)
+- Accessible either via...
+  - Logging in from the home page (this is the first page you're redirected to upon a successful login)
+  - Top-right menu, under "Viewer"
+  - Breadcrumbs near the top of other pages
+- Has two separate lists:
+  - A list of "Your Projects" (where you're the owner/collaborator), and a list of "Collaborations" (Where you're the Expert/Researcher/Moderator/Tester. _(I think. @shaunanoordin 20220822)_ )
+- There is no pagination.
+- Possible states:
+  - Loading state, with spinner
+  - Error state, with error message
+  - "No data" state, with the message: "We couldn't find any transcription projects you participate in."
 
 ### Workflows Page
 
-Path: `/projects/{PROJECT_ID}/workflows`
-Example URL: https://local.zooniverse.org:3000/projects/1764/workflows
+- Path: `/projects/{PROJECT_ID}/workflows`
+- Example URL: https://local.zooniverse.org:3000/projects/1764/workflows
+
+<img width="400" alt="Workflows page" src="https://user-images.githubusercontent.com/13952701/185999429-2b904f0a-5a4b-403c-8233-54c9c7e3f91a.png" />
 
 ### Groups Page
 
-Path: `/projects/{PROJECT_ID}/workflows/{WORKFLOW_ID}/groups`
-Example URL: https://local.zooniverse.org:3000/projects/1764/workflows/3085/groups
+- Path: `/projects/{PROJECT_ID}/workflows/{WORKFLOW_ID}/groups`
+- Example URL: https://local.zooniverse.org:3000/projects/1764/workflows/3085/groups
+
+<img width="400" alt="Groups page" src="https://user-images.githubusercontent.com/13952701/185999443-8cbef914-54ac-4a33-a42a-9837e99ed8ad.png" />
 
 ### Subjects Page
 
-Path: `/projects/{PROJECT_ID}/workflows/{WORKFLOW_ID}/groups/{GROUP_ID}/subjects`
-Example URL: https://local.zooniverse.org:3000/projects/1764/workflows/3085/groups/12345/subjects
+- Path: `/projects/{PROJECT_ID}/workflows/{WORKFLOW_ID}/groups/{GROUP_ID}/subjects`
+- Example URL: https://local.zooniverse.org:3000/projects/1764/workflows/3085/groups/12345/subjects
 
-### Subject (Edit) Page
+<img width="400" alt="Subjects page" src="https://user-images.githubusercontent.com/13952701/186004758-0103a776-c5e2-4ec0-83ae-be948b8f3b6b.png" />
 
-Path: `/projects/{PROJECT_ID}/workflows/{WORKFLOW_ID}/groups/{GROUP_ID}/subjects/{SUBJECT_ID}/edit`
-Example URL: https://local.zooniverse.org:3000/projects/1764/workflows/3085/groups/12345/subjects/85070/edit
+### Subject (Editor) Page
+
+- Path: `/projects/{PROJECT_ID}/workflows/{WORKFLOW_ID}/groups/{GROUP_ID}/subjects/{SUBJECT_ID}/edit`
+- Example URL: https://local.zooniverse.org:3000/projects/1764/workflows/3085/groups/12345/subjects/85070/edit
+
+<img width="400" alt="Editor page" src="https://user-images.githubusercontent.com/13952701/185999493-f4390677-720a-4a95-bffe-485c74524019.png" />
