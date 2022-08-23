@@ -40,6 +40,7 @@ As mentioned, ALICE's functionality and features are organised by pages. The fol
 
 - Path: (root)
 - URL: https://local.zooniverse.org:3000/
+- Context: _As a user, I should be able to understand what website/app I'm looking at, and assuming I know the function of the website/app, I should be able to login._
 
 <img width="400" alt="Home page" src="https://user-images.githubusercontent.com/13952701/185999094-1d54cc9c-0c46-408a-a3be-52caece13d82.png" />
 
@@ -52,6 +53,7 @@ The first page the user sees. Has some info about the project, and a login form.
 
 - Path: `/about`
 - URL: https://local.zooniverse.org:3000/about
+- Context: _As a user, I should be able to learn more about how this website/app works._
 
 <img width="400" alt="About page" src="https://user-images.githubusercontent.com/13952701/185999200-edc98eb0-087b-49bc-bb82-ba7d485536a6.png" />
 
@@ -65,6 +67,7 @@ Standard content page. Less a _"What's this website about?"_ page (despite the p
 
 - Path: `/projects`
 - URL: https://local.zooniverse.org:3000/projects
+- Context: _As an editor, I should be able to choose which Projec to work on._
 
 <img width="400" alt="Projects page" src="https://user-images.githubusercontent.com/13952701/185999396-848f607c-4817-4c56-b165-a160326e6582.png" />
 
@@ -94,6 +97,7 @@ Possible states:
 
 - Path: `/projects/{PROJECT_ID}/workflows`
 - Example URL: https://local.zooniverse.org:3000/projects/1764/workflows
+- Context: _As an editor, I should be able to choose which Workflow to work on._
 
 <img width="400" alt="Workflows page" src="https://user-images.githubusercontent.com/13952701/185999429-2b904f0a-5a4b-403c-8233-54c9c7e3f91a.png" />
 
@@ -102,17 +106,17 @@ Index/listing page. Lists all Workflows belonging to the Project.
 Note: Workflows, Groups, and Subjects Pages share a lot of functionality.
 
 - 🔒 Protected page
-- Accessible after selecting a Project on Project Page. (Or via breadcrumb of child pages)
+- Accessible via selecting a Project on Project Page. (Or via breadcrumb of child pages)
 - No searching nor sorting.
 - Has pagination.
 
 Data sources:
-- Pulls workflows from TOVE.
+- Pulls Workflows from TOVE.
   - These _TOVE Workflows_ differ from _Panoptes Workflows_ by having additional data, e.g. "transcription_count" and, more importantly...
   - ...a list of Groups.
 - Side note: also pulls Project and Project Roles from Panoptes, if necessary. (e.g. if user opens page directly via URL instead of navigating from Projects Page.)
 
-Possible sates:
+Possible states:
 - Loading state, with spinner
 - Error state, with error message
 - Success state, with workflows listed
@@ -122,13 +126,14 @@ Possible sates:
 
 - Path: `/projects/{PROJECT_ID}/workflows/{WORKFLOW_ID}/groups`
 - Example URL: https://local.zooniverse.org:3000/projects/1764/workflows/3085/groups
+- Context: _As an editor, I should be able to choose which Group to work on._
 
 <img width="400" alt="Groups page" src="https://user-images.githubusercontent.com/13952701/185999443-8cbef914-54ac-4a33-a42a-9837e99ed8ad.png" />
 
 Index/listing page. Lists all Groups belonging to the Workflow.
 
 - 🔒 Protected page
-- Accessible after selecting a Workflow on the Workflows Page. (Or via breadcrumb of child pages)
+- Accessible via selecting a Workflow on Workflows Page. (Or via breadcrumb of child pages)
 - No searching nor sorting.
 - Has pagination.
 
@@ -136,13 +141,14 @@ Data sources:
 - Same as Workflows Page! (There's no separate endpoint for pulling a list of Groups.)
 - (Note: the Request path+query to TOVE changes slightly depending on whether you access the Groups Page via the Workflows Page or via direct URL, but the results are the same.)
 
-Possible sates:
+Possible states:
 - Same as Workflows Page, except replace "workflows" with "groups"
 
 ### Subjects Page
 
 - Path: `/projects/{PROJECT_ID}/workflows/{WORKFLOW_ID}/groups/{GROUP_ID}/subjects`
 - Example URL: https://local.zooniverse.org:3000/projects/1764/workflows/3085/groups/12345/subjects
+- Context: _As an editor, I should be able to find and choose which Subject/Transcription to work on, and view the status of each Subject/Transcription._
 
 <img width="400" alt="Subjects page" src="https://user-images.githubusercontent.com/13952701/186004758-0103a776-c5e2-4ec0-83ae-be948b8f3b6b.png" />
 
@@ -151,7 +157,7 @@ Index/listing page. Lists all Subjects belonging to the Group. Or, to be accurat
 (Note: from a user's perspective, a Transcription resource is the same as a Subject resource, since they have a 1-to-1 pairing. As a dev however, it's important to separate the Transcriptions on TOVE from the Subjects on Panoptes, as they're two separate data resources.)
 
 - 🔒 Protected page
-- Accessible after selecting a Group on the Groups Page. (Or via breadcrumb of child pages)
+- Accessible via selecting a Group on Groups Page. (Or via breadcrumb of child pages)
 - Has pagination.
 - Has sorting:
   - Each column can be sorted ascending/descending.
@@ -165,13 +171,72 @@ Additional functionality: **Download Approved Group Data**
 - This sends a request to TOVE to provide a ZIP file in response.
 
 Data sources:
-- For the listing/indexing functionality, it's the same as the Workflows Page! (There's no separate endpoint for pulling a list of Groups.)
-  - (Note: the Request path+query to TOVE changes slightly depending on whether you access the Groups Page via the Workflows Page or via direct URL, but the results are the same.)
+- Pulls Transcriptions from TOVE.
+- Side note: also pulls Project and Project Roles from Panoptes; and Workflows from TOVE; if necessary.
 - For the "Download Approved Group Data" functionality, there's a separate endpoint on TOVE.
 
-### Subject (Editor) Page
+Possible states:
+- Same as Workflows Page, except replace "workflows" with "subjects/transcriptions"
+
+### Editor (aka Subject Page)
 
 - Path: `/projects/{PROJECT_ID}/workflows/{WORKFLOW_ID}/groups/{GROUP_ID}/subjects/{SUBJECT_ID}/edit`
 - Example URL: https://local.zooniverse.org:3000/projects/1764/workflows/3085/groups/12345/subjects/85070/edit
+- Context: _As an editor, I should be able to (1) view a Subject, (2) view the Transcriptions attached to it, and (3) edit the Transcriptions.
 
 <img width="400" alt="Editor page" src="https://user-images.githubusercontent.com/13952701/185999493-f4390677-720a-4a95-bffe-485c74524019.png" />
+
+Feature-heavy interactive page. Allows the editor to view the Subject and edit the Transcription data.
+
+- 🔒 Protected page
+- Accessible via selecting a Subject on Subjects Page.
+- 🖊️ This is the only page that can _write_ to TOVE.
+- Divided into multiple sub-sections. (see below)
+
+Data sources:
+- Pulls Subject from Panoptes.
+- Pulls Transcriptions from TOVE.
+- 🖊️ Updates Transcriptions **to** TOVE. (PATCH request)
+- Pulls Aggregations from Caesar.
+- Side note: also pulls Project and Project Roles from Panoptes; and Workflows from TOVE; if necessary.
+
+**Section: Editor Header**
+
+TODO
+
+**Section: Subject Viewer**
+
+Shows the Subject image.
+
+- User can **zoom** (via UI buttons), **pan** (via click-and-drag), and **rotate** (via UI button) the image.
+- If the Subject has transcribed lines of text, then those _Transcription Lines_ (TL) will appear _visually_ over the image as multi-coloured lines.
+  - User can show/hide these visual lines.
+  - User can click on a line to select it. (Same as selecting the corresponding TL on the Aggregated Transcriptions Panel)
+  - When one TL is selected, all other visual lines are hidden.
+- For Subjects with multiple images, this initially shows the first image. 
+  - The Filmstrip Viewer (below) can be used to select other images in the Subject.
+  - Note: assumption is that every Transcription project uses multi-image Subjects. No video or audio file support is available.
+
+Possible states:
+- Loading state, with "Loading Subject..." message
+- Error state, with error message
+- Success state, with Subject image visible
+- ❓ Unconfirmed: what happens when Subject loads, but image file is unavailable?
+- ❓ Quirk: it's possible for the error message to appear ON TOP of a fully loaded Subject image.
+
+**Section: Aggregated Transcriptions Panel**
+
+TODO
+
+**Section: Filmstrip Viewer** (aka Pagination for Pages)
+
+For Subjects with multiple images (i.e. letters with multiple pages), this section visually lists all of them as thumbnails.
+
+- User can select pages by clicking on them. (Panoptes terminology: user can switch the active Subject frame)
+- User can rearrange pages by drag-and-dropping.
+- ❓ Need more details: I'm not sure why some thumbnails have text like "360º" on them. This has something to do with how the Transcription Lines are oriented (left-to-right should be 0º, right-to-left should be 180º, for example.) 
+
+**Additional Notes**
+
+- **Panel resizing:** the size of the Subject Viewer vs the Aggregated Transcriptions Panel can be changed by dragging the "handle" on the dividing bar.
+- **Autosave:** changes to the Transcription are are saved (i.e. written to TOVE) automatically on every data-changing action.
