@@ -1,5 +1,3 @@
-# Overview of Features - User View
-
 Hi, welcome! If you're reading this page, you're probably wondering exactly how ALICE functions from a **user's perspective.** Here's a guide of what its features are, so you know how things _should_ work. (Mostly so, if you're a dev, you can tell if something's gone _wrong_ and figure out a fix).
 
 In summary:
@@ -8,8 +6,8 @@ In summary:
 - ALICE's major features can be divided into its respective _pages._
 - ALICE requires a few external dependencies to work properly:
   - [Panoptes](https://github.com/zooniverse/panoptes) for authentication and for Subject data
-  - [TOVE](https://github.com/zooniverse/tove), which provides an index of projects/workflows owned by the user, and keeps track of the edited/reviewed state of each Subject.
-  - [Caesar](https://github.com/zooniverse/caesar) for aggregation data for each Subject (i.e. the transcriptions from volunteers, which the editor then reviews)
+  - [TOVE](https://github.com/zooniverse/tove), which provides an index of Projects/Workflows owned by the user, keeps track of the Groups (analogous to Subject Sets) belonging to a Workflow, and keeps track of the edited/reviewed state of each Subject. (i.e. the Transcription resource.)
+  - [Caesar](https://github.com/zooniverse/caesar) for aggregation data for each Subject (i.e. the submitted transcriptions from volunteers, which the editor then reviews)
 - ALICE requires you to have a very specific user and project setup to make any sense.
 
 ## Standard User and Project Setup
@@ -101,10 +99,10 @@ Possible states:
 
 Index/listing page. Lists all Workflows belonging to the Project.
 
-**Note:** Workflows, Groups, and Subjects Pages share a lot of functionality.
+Note: Workflows, Groups, and Subjects Pages share a lot of functionality.
 
 - 🔒 Protected page
-- Accessible after selecting project on Project Page. (Or via breadcrumb of child pages)
+- Accessible after selecting a Project on Project Page. (Or via breadcrumb of child pages)
 - No searching nor sorting.
 - Has pagination.
 
@@ -129,10 +127,8 @@ Possible sates:
 
 Index/listing page. Lists all Groups belonging to the Workflow.
 
-**Note:** Workflows, Groups, and Subjects Pages share a lot of functionality.
-
 - 🔒 Protected page
-- Accessible after selecting project on Workflows Page. (Or via breadcrumb of child pages)
+- Accessible after selecting a Workflow on the Workflows Page. (Or via breadcrumb of child pages)
 - No searching nor sorting.
 - Has pagination.
 
@@ -149,6 +145,29 @@ Possible sates:
 - Example URL: https://local.zooniverse.org:3000/projects/1764/workflows/3085/groups/12345/subjects
 
 <img width="400" alt="Subjects page" src="https://user-images.githubusercontent.com/13952701/186004758-0103a776-c5e2-4ec0-83ae-be948b8f3b6b.png" />
+
+Index/listing page. Lists all Subjects belonging to the Group. Or, to be accurate, this lists all **Transcriptions** belonging to the Group.
+
+(Note: from a user's perspective, a Transcription resource is the same as a Subject resource, since they have a 1-to-1 pairing. As a dev however, it's important to separate the Transcriptions on TOVE from the Subjects on Panoptes, as they're two separate data resources.)
+
+- 🔒 Protected page
+- Accessible after selecting a Group on the Groups Page. (Or via breadcrumb of child pages)
+- Has pagination.
+- Has sorting:
+  - Each column can be sorted ascending/descending.
+  - Sorting is done server-side.
+- Has searching/filtering:
+  - "Search" button at the top of the page opens a modal, which allows users to specify search/filter parameters for the Subjects page.
+  - Searching/filtering is done server-side
+
+Additional functionality: **Download Approved Group Data**
+- Clicking on "Download Approved Group Data" on the top opens a modal, which allows users to request _all approved Transcriptions done in 
+- This sends a request to TOVE to provide a ZIP file in response.
+
+Data sources:
+- For the listing/indexing functionality, it's the same as the Workflows Page! (There's no separate endpoint for pulling a list of Groups.)
+  - (Note: the Request path+query to TOVE changes slightly depending on whether you access the Groups Page via the Workflows Page or via direct URL, but the results are the same.)
+- For the "Download Approved Group Data" functionality, there's a separate endpoint on TOVE.
 
 ### Subject (Editor) Page
 
