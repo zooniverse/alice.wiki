@@ -26,15 +26,13 @@ Note: you may want to see the [ALICE About/Help page](https://alice.zooniverse.o
 The Zooniverse user must be set up as follows:
 - The user must be a _member_ of the project.
   - If you're a developer try to be an **owner** of or **collaborator** on the project to access full functionality.
-  - (❗ At the moment, I'm not too clear on the differences between access levels. @shaunanoordin 20220822)
+  - _(❗ At the moment, I'm not too clear on the differences between access levels. @shaunanoordin 20220822)_
 
 For example, on _staging,_ we have the following test user + test project set up:
 - User `zootester1` is a collaborator on "Anti-Slavery Testing" (originally a test project for [Anti-Slavery Manuscripts](https://github.com/zooniverse/anti-slavery-manuscripts))
-- The "Anti-Slavery Testing" project (ID [1764](https://master.pfe-preview.zooniverse.org/lab/1764/?env=staging), slug `wgranger-test/anti-slavery-testing`) is registered on TOVE staging and has several Workflows, Groups (Subject Sets), and Subjects already indexed. 
+- The "Anti-Slavery Testing" project (ID [1764](https://master.pfe-preview.zooniverse.org/lab/1764/?env=staging), slug `wgranger-test/anti-slavery-testing`) is registered on TOVE staging and has several Workflows, Groups (sort of but not quite Subject Sets), and Subjects already indexed. 
 
-(last checked 2022.08.22)
-
-As a developer, you can either use the zootester1 user account to test the following features, or add yourself as a collaborator to `wgranger-test/anti-slavery-testing`.
+As a developer, you can either use the zootester1 user account to test the following features, or add yourself as a collaborator to `wgranger-test/anti-slavery-testing`. (last checked 2022.08.22)
 
 ## Features (Pages)
 
@@ -72,20 +70,27 @@ Standard content page. Less a _"What's this website about?"_ page (despite the p
 
 <img width="400" alt="Projects page" src="https://user-images.githubusercontent.com/13952701/185999396-848f607c-4817-4c56-b165-a160326e6582.png" />
 
-Index/listing page. Lists all projects belonging to the user.
+Index/listing page. Lists all Projects belonging to the user.
 
 - 🔒 Protected page (logged-in users only)
 - Accessible either via...
   - Logging in from the home page (this is the first page you're redirected to upon a successful login)
   - Top-right menu, under "Viewer"
-  - Breadcrumbs near the top of other pages
+  - Breadcrumbs near the top of this page's "child pages" (Workflows Page, etc)
 - Has two separate lists:
   - A list of "Your Projects" (where you're the owner/collaborator), and a list of "Collaborations" (Where you're the Expert/Researcher/Moderator/Tester. _(I think. @shaunanoordin 20220822)_ )
-- There is no pagination.
-- Possible states:
-  - Loading state, with spinner
-  - Error state, with error message
-  - "No data" state, with the message: "We couldn't find any transcription projects you participate in."
+- Does NOT have pagination.
+
+Data sources:
+- Pulls a list of Projects (that the user is a member of) from TOVE. 
+- Pulls corresponding "Project" resources from Panoptes.
+- Pulls corresponding "Project Roles" from Panoptes.
+
+Possible states:
+- Loading state, with spinner
+- Error state, with error message
+- Success state, with projects listed
+- "No data" success state, with the message: "We couldn't find any transcription projects you participate in."
 
 ### Workflows Page
 
@@ -94,12 +99,49 @@ Index/listing page. Lists all projects belonging to the user.
 
 <img width="400" alt="Workflows page" src="https://user-images.githubusercontent.com/13952701/185999429-2b904f0a-5a4b-403c-8233-54c9c7e3f91a.png" />
 
+Index/listing page. Lists all Workflows belonging to the Project.
+
+**Note:** Workflows, Groups, and Subjects Pages share a lot of functionality.
+
+- 🔒 Protected page
+- Accessible after selecting project on Project Page. (Or via breadcrumb of child pages)
+- No searching nor sorting.
+- Has pagination.
+
+Data sources:
+- Pulls workflows from TOVE.
+  - These _TOVE Workflows_ differ from _Panoptes Workflows_ by having additional data, e.g. "transcription_count" and, more importantly...
+  - ...a list of Groups.
+- Side note: also pulls Project and Project Roles from Panoptes, if necessary. (e.g. if user opens page directly via URL instead of navigating from Projects Page.)
+
+Possible sates:
+- Loading state, with spinner
+- Error state, with error message
+- Success state, with workflows listed
+- "No data" success state, with the message: "Sorry, we couldn't find any Workflows"
+
 ### Groups Page
 
 - Path: `/projects/{PROJECT_ID}/workflows/{WORKFLOW_ID}/groups`
 - Example URL: https://local.zooniverse.org:3000/projects/1764/workflows/3085/groups
 
 <img width="400" alt="Groups page" src="https://user-images.githubusercontent.com/13952701/185999443-8cbef914-54ac-4a33-a42a-9837e99ed8ad.png" />
+
+Index/listing page. Lists all Groups belonging to the Workflow.
+
+**Note:** Workflows, Groups, and Subjects Pages share a lot of functionality.
+
+- 🔒 Protected page
+- Accessible after selecting project on Workflows Page. (Or via breadcrumb of child pages)
+- No searching nor sorting.
+- Has pagination.
+
+Data sources:
+- Same as Workflows Page! (There's no separate endpoint for pulling a list of Groups.)
+- (Note: the Request path+query to TOVE changes slightly depending on whether you access the Groups Page via the Workflows Page or via direct URL, but the results are the same.)
+
+Possible sates:
+- Same as Workflows Page, except replace "workflows" with "groups"
 
 ### Subjects Page
 
