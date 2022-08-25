@@ -177,7 +177,7 @@ Possible states:
 ### Editor (aka Subject Page)
 
 - Path: `/projects/{PROJECT_ID}/workflows/{WORKFLOW_ID}/groups/{GROUP_ID}/subjects/{SUBJECT_ID}/edit` [(🕸️ example)](https://local.zooniverse.org:3000/projects/1764/workflows/3085/groups/12345/subjects/85070/edit)
-- Context: _As an editor, I should be able to (1) view a Subject, (2) view the Transcriptions attached to it, and (3) edit the Transcriptions.
+- Context: _As an editor (user), I should be able to (1) view a Subject, (2) view the Transcriptions attached to it, and (3) edit the Transcriptions.
 
 <img width="400" alt="Editor page" src="https://user-images.githubusercontent.com/13952701/185999493-f4390677-720a-4a95-bffe-485c74524019.png" />
 
@@ -197,11 +197,21 @@ Feature-heavy interactive page. Allows the editor to view the Subject and edit t
 
 **Section: Editor Header**
 
-TODO
+Found at the top of the page, adds additional options for the editor (user).
+
+- Shows the "autosave" status of the Transcription. Usually says "All changes saved".
+- User can mark the Transcription as **approved** or otherwise. Contextually, an "approved" Transcription indicates that an editor (user) thinks that no further changes are necessary.
+  - A Transcription that's been approved _can no longer have its contents edited._
+  - You can un-approve a Transcription and then continue editing, though. This will prompt a confirmation modal.
+- User can **undo** the most recent content edit. (e.g. rearranging lines of text)
+- User can change the **layout** of the Subject Viewer and Aggregated Transcriptions Panel, switching from horizontal (side-by-side) to vertical.
+  - Context: this is useful when a Subject image is wide instead of tall, e.g. a postcard.
+- User can **download Subject data**
+- User can **edit Aggregation Settings**
 
 **Section: Subject Viewer**
 
-Shows the Subject image.
+Shows the Subject image. On the default layout, appears on the left of the page.
 
 - User can **zoom** (via UI buttons), **pan** (via click-and-drag), and **rotate** (via UI button) the image.
 - If the Subject has transcribed lines of text, then those _Transcription Lines_ (TL) will appear _visually_ over the image as multi-coloured lines.
@@ -212,7 +222,7 @@ Shows the Subject image.
   - The Filmstrip Viewer (below) can be used to select other images in the Subject.
   - Note: assumption is that every Transcription project uses multi-image Subjects. No video or audio file support is available.
 
-Possible states:
+🕸️ Possible states:
 - Loading state, with "Loading Subject..." message
 - Error state, with error message
 - Success state, with Subject image visible
@@ -225,7 +235,7 @@ TODO
 
 **Section: Filmstrip Viewer** (aka Pagination for Pages)
 
-For Subjects with multiple images (i.e. letters with multiple pages), this section visually lists all of them as thumbnails.
+For Subjects with multiple images (i.e. letters with multiple pages), this section visually lists all of them as thumbnails. Appears at the bottom of the page.
 
 - User can select pages by clicking on them. (Panoptes terminology: user can switch the active Subject frame)
 - User can rearrange pages by drag-and-dropping.
