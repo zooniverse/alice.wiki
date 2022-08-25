@@ -150,7 +150,7 @@ Index/listing page. Lists all Groups belonging to the Workflow.
 
 Index/listing page. Lists all Subjects belonging to the Group. Or, to be accurate, this lists all **Transcriptions** belonging to the Group.
 
-(Note: from a user's perspective, a Transcription resource is the same as a Subject resource, since they have a 1-to-1 pairing. As a dev however, it's important to separate the Transcriptions on TOVE from the Subjects on Panoptes, as they're two separate data resources.)
+(🕸️ Note: from a user's perspective, a Transcription resource is the same as a Subject resource, since they have a 1-to-1 pairing. As a dev however, it's important to separate the Transcriptions on TOVE from the Subjects on Panoptes, as they're two separate data resources.)
 
 - 🔒 Protected page
 - Accessible via selecting a Group on Groups Page. (Or via breadcrumb on child pages.)
@@ -160,7 +160,7 @@ Index/listing page. Lists all Subjects belonging to the Group. Or, to be accurat
   - Sorting is done server-side.
 - Has searching/filtering:
   - "Search" button at the top of the page opens a modal, which allows users to specify search/filter parameters for the Subjects page.
-  - Searching/filtering is done server-side
+  - Searching/filtering is done server-side.
 
 Additional functionality: **Download Approved Group Data**
 - Clicking on "Download Approved Group Data" on the top opens a modal, which allows users to request _all approved Transcriptions_ done in this Group.
@@ -226,6 +226,9 @@ Found at the top of the page, adds additional options for the editor (user).
   - Changing the aggregation settings changes how the aggregated transcribed lines are "calculated" from the groups of individual volunteer-submitted lines. This is an advanced feature.
   - This will also reset any editor-made changes (e.g. addition of additional lines, rearrangement of lines, etc).
 
+🕸️ Possible states:
+- ⚠️ None. The Transcription fetch isn't explicitly monitored for loading/success/error states; the UI just changes (e.g. Approved button suddenly flipping on) when data is successfully fetched.
+
 **Section: Subject Viewer**
 
 Shows the Subject image. On the default layout, appears on the left of the page.
@@ -264,6 +267,12 @@ Shows _aggregated lines of text_ from the Transcription for the Subject. On the 
 
 _Screenshot: Editor page, with a line of text selected. (Line Viewer) Note: the green dot (already seen) symbol is smooshed too closely to the red flag symbol, this is a UI error._  
 <img width="400" alt="Editor page, with a line of text selected" src="https://user-images.githubusercontent.com/13952701/186746347-a83f1c62-e36f-4cfe-b621-6cb4b47dfb34.png" />
+
+🕸️ Possible states:
+- ⚠️ Questionable. Either (1) you see lines of text, or (2) you see the message "This page does not contain transcription data."
+- The Transcription fetch isn't explicitly monitored for loading/success/error states; the UI just changes (e.g. lines of text suddenly appearing) when data is successfully fetched.
+- As a result, Option 2 might indicate either (a) the Subject has no transcription data, (b) there was a problem fetching the data, or (c) the website is still trying to fetch the data.
+- Note: if the Transcription resource is unavailable (e.g. artificially blocked via dev network editing), the whole page might lock with the _"Subject locked: This subject cannot be accessed because is currently accessing it."_ alert/modal.
 
 **Section: Filmstrip Viewer** (aka Pagination for Pages)
 
