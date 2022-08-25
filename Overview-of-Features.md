@@ -10,6 +10,8 @@ In summary:
   - [Caesar](https://github.com/zooniverse/caesar) for aggregation data for each Subject (i.e. the submitted transcriptions from volunteers, which the editor then reviews)
 - ALICE requires you to have a very specific user and project setup to make any sense.
 
+Note: this document is written for both technical and non-technical readers. If you're a web developer, look for the 🕸️ symbol for technical details. If you're NOT a dev, feel free to ignore anything marked with the symbol. 
+
 ## Standard User and Project Setup
 
 ⚠️ ALICE will **not make sense** to a general Zooniverse user, and in fact, most users would not be able to access any of ALICE's features. This app is _very specifically_ designed for an audience of "transcription project editors".
@@ -34,12 +36,11 @@ As a developer, you can either use the zootester1 user account to test the follo
 
 ## Features (Pages)
 
-As mentioned, ALICE's functionality and features are organised by pages. The following examples uses `local.zooniverse.org` and the Anti-Slavery Testing project, because the assumption is that, if you're reading this far, you're probably a dev trying to run a debug on localhost. Good luck!
+As mentioned, ALICE's functionality and features are organised by pages.
 
 ### Home Page
 
 - Path: (root)
-- URL: https://local.zooniverse.org:3000/
 - Context: _As a user, I should be able to understand what website/app I'm looking at, and assuming I know the function of the website/app, I should be able to login._
 
 <img width="400" alt="Home page" src="https://user-images.githubusercontent.com/13952701/185999094-1d54cc9c-0c46-408a-a3be-52caece13d82.png" />
@@ -52,7 +53,6 @@ The first page the user sees. Has some info about the project, and a login form.
 ### About/Help Page
 
 - Path: `/about`
-- URL: https://local.zooniverse.org:3000/about
 - Context: _As a user, I should be able to learn more about how this website/app works._
 
 <img width="400" alt="About page" src="https://user-images.githubusercontent.com/13952701/185999200-edc98eb0-087b-49bc-bb82-ba7d485536a6.png" />
@@ -61,13 +61,12 @@ Standard content page. Less a _"What's this website about?"_ page (despite the p
 
 - Accessible to any user.
 - Accessible via top-right menu, under "HELP"
-- No notable functionality (i.e. nothing can break), but content should be checked to ensure it makes sense to the user.
+- 🕸️ No notable functionality (i.e. nothing can break), but content should be checked to ensure it makes sense to the user.
 
 ### Projects Page
 
 - Path: `/projects`
-- URL: https://local.zooniverse.org:3000/projects
-- Context: _As an editor, I should be able to choose which Projec to work on._
+- Context: _As an editor, I should be able to choose which Project to work on._
 
 <img width="400" alt="Projects page" src="https://user-images.githubusercontent.com/13952701/185999396-848f607c-4817-4c56-b165-a160326e6582.png" />
 
@@ -82,12 +81,12 @@ Index/listing page. Lists all Projects belonging to the user.
   - A list of "Your Projects" (where you're the owner/collaborator), and a list of "Collaborations" (Where you're the Expert/Researcher/Moderator/Tester. _(I think. @shaunanoordin 20220822)_ )
 - Does NOT have pagination.
 
-Data sources:
+🕸️ Data sources:
 - Pulls a list of Projects (that the user is a member of) from TOVE. 
 - Pulls corresponding "Project" resources from Panoptes.
 - Pulls corresponding "Project Roles" from Panoptes.
 
-Possible states:
+🕸️ Possible states:
 - Loading state, with spinner
 - Error state, with error message
 - Success state, with projects listed
@@ -95,8 +94,7 @@ Possible states:
 
 ### Workflows Page
 
-- Path: `/projects/{PROJECT_ID}/workflows`
-- Example URL: https://local.zooniverse.org:3000/projects/1764/workflows
+- Path: `/projects/{PROJECT_ID}/workflows` [(🕸️ example)](https://local.zooniverse.org:3000/projects/1764/workflows)
 - Context: _As an editor, I should be able to choose which Workflow to work on._
 
 <img width="400" alt="Workflows page" src="https://user-images.githubusercontent.com/13952701/185999429-2b904f0a-5a4b-403c-8233-54c9c7e3f91a.png" />
@@ -110,13 +108,13 @@ Note: Workflows, Groups, and Subjects Pages share a lot of functionality.
 - No searching nor sorting.
 - Has pagination.
 
-Data sources:
+🕸️ Data sources:
 - Pulls Workflows from TOVE.
   - These _TOVE Workflows_ differ from _Panoptes Workflows_ by having additional data, e.g. "transcription_count" and, more importantly...
   - ...a list of Groups.
 - Side note: also pulls Project and Project Roles from Panoptes, if necessary. (e.g. if user opens page directly via URL instead of navigating from Projects Page.)
 
-Possible states:
+🕸️ Possible states:
 - Loading state, with spinner
 - Error state, with error message
 - Success state, with workflows listed
@@ -124,8 +122,7 @@ Possible states:
 
 ### Groups Page
 
-- Path: `/projects/{PROJECT_ID}/workflows/{WORKFLOW_ID}/groups`
-- Example URL: https://local.zooniverse.org:3000/projects/1764/workflows/3085/groups
+- Path: `/projects/{PROJECT_ID}/workflows/{WORKFLOW_ID}/groups` [(🕸️ example)](https://local.zooniverse.org:3000/projects/1764/workflows/3085/groups)
 - Context: _As an editor, I should be able to choose which Group to work on._
 
 <img width="400" alt="Groups page" src="https://user-images.githubusercontent.com/13952701/185999443-8cbef914-54ac-4a33-a42a-9837e99ed8ad.png" />
@@ -137,17 +134,16 @@ Index/listing page. Lists all Groups belonging to the Workflow.
 - No searching nor sorting.
 - Has pagination.
 
-Data sources:
+🕸️ Data sources:
 - Same as Workflows Page! (There's no separate endpoint for pulling a list of Groups.)
 - (Note: the Request path+query to TOVE changes slightly depending on whether you access the Groups Page via the Workflows Page or via direct URL, but the results are the same.)
 
-Possible states:
+🕸️ Possible states:
 - Same as Workflows Page, except replace "workflows" with "groups"
 
 ### Subjects Page
 
-- Path: `/projects/{PROJECT_ID}/workflows/{WORKFLOW_ID}/groups/{GROUP_ID}/subjects`
-- Example URL: https://local.zooniverse.org:3000/projects/1764/workflows/3085/groups/12345/subjects
+- Path: `/projects/{PROJECT_ID}/workflows/{WORKFLOW_ID}/groups/{GROUP_ID}/subjects` [(🕸️ example)](https://local.zooniverse.org:3000/projects/1764/workflows/3085/groups/12345/subjects)
 - Context: _As an editor, I should be able to find and choose which Subject/Transcription to work on, and view the status of each Subject/Transcription._
 
 <img width="400" alt="Subjects page" src="https://user-images.githubusercontent.com/13952701/186004758-0103a776-c5e2-4ec0-83ae-be948b8f3b6b.png" />
@@ -180,8 +176,7 @@ Possible states:
 
 ### Editor (aka Subject Page)
 
-- Path: `/projects/{PROJECT_ID}/workflows/{WORKFLOW_ID}/groups/{GROUP_ID}/subjects/{SUBJECT_ID}/edit`
-- Example URL: https://local.zooniverse.org:3000/projects/1764/workflows/3085/groups/12345/subjects/85070/edit
+- Path: `/projects/{PROJECT_ID}/workflows/{WORKFLOW_ID}/groups/{GROUP_ID}/subjects/{SUBJECT_ID}/edit` [(🕸️ example)](https://local.zooniverse.org:3000/projects/1764/workflows/3085/groups/12345/subjects/85070/edit)
 - Context: _As an editor, I should be able to (1) view a Subject, (2) view the Transcriptions attached to it, and (3) edit the Transcriptions.
 
 <img width="400" alt="Editor page" src="https://user-images.githubusercontent.com/13952701/185999493-f4390677-720a-4a95-bffe-485c74524019.png" />
@@ -193,7 +188,7 @@ Feature-heavy interactive page. Allows the editor to view the Subject and edit t
 - 🖊️ This is the only page that can _write_ to TOVE.
 - Divided into multiple sub-sections. (see below)
 
-Data sources:
+🕸️ Data sources:
 - Pulls Subject from Panoptes.
 - Pulls Transcriptions from TOVE.
 - 🖊️ Updates Transcriptions **to** TOVE. (PATCH request)
