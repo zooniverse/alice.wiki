@@ -87,9 +87,9 @@ Index/listing page. Lists all Projects belonging to the user.
 - Pulls corresponding "Project Roles" from Panoptes.
 
 🕸️ Possible states:
-- Loading state, with spinner
-- Error state, with error message
-- Success state, with projects listed
+- Loading state, with spinner.
+- Error state, with error message.
+- Success state, with projects listed.
 - "No data" success state, with the message: "We couldn't find any transcription projects you participate in."
 
 ### Workflows Page
@@ -104,7 +104,7 @@ Index/listing page. Lists all Workflows belonging to the Project.
 Note: Workflows, Groups, and Subjects Pages share a lot of functionality.
 
 - 🔒 Protected page
-- Accessible via selecting a Project on Project Page. (Or via breadcrumb of child pages)
+- Accessible via selecting a Project on Project Page. (Or via breadcrumb on child pages.)
 - No searching nor sorting.
 - Has pagination.
 
@@ -115,10 +115,10 @@ Note: Workflows, Groups, and Subjects Pages share a lot of functionality.
 - Side note: also pulls Project and Project Roles from Panoptes, if necessary. (e.g. if user opens page directly via URL instead of navigating from Projects Page.)
 
 🕸️ Possible states:
-- Loading state, with spinner
-- Error state, with error message
-- Success state, with workflows listed
-- "No data" success state, with the message: "Sorry, we couldn't find any Workflows"
+- Loading state, with spinner.
+- Error state, with error message.
+- Success state, with workflows listed.
+- "No data" success state, with the message: "Sorry, we couldn't find any Workflows".
 
 ### Groups Page
 
@@ -130,7 +130,7 @@ Note: Workflows, Groups, and Subjects Pages share a lot of functionality.
 Index/listing page. Lists all Groups belonging to the Workflow.
 
 - 🔒 Protected page
-- Accessible via selecting a Workflow on Workflows Page. (Or via breadcrumb of child pages)
+- Accessible via selecting a Workflow on Workflows Page. (Or via breadcrumb on child pages.)
 - No searching nor sorting.
 - Has pagination.
 
@@ -139,7 +139,7 @@ Index/listing page. Lists all Groups belonging to the Workflow.
 - (Note: the Request path+query to TOVE changes slightly depending on whether you access the Groups Page via the Workflows Page or via direct URL, but the results are the same.)
 
 🕸️ Possible states:
-- Same as Workflows Page, except replace "workflows" with "groups"
+- Same as Workflows Page, except replace "workflows" with "groups".
 
 ### Subjects Page
 
@@ -153,7 +153,7 @@ Index/listing page. Lists all Subjects belonging to the Group. Or, to be accurat
 (Note: from a user's perspective, a Transcription resource is the same as a Subject resource, since they have a 1-to-1 pairing. As a dev however, it's important to separate the Transcriptions on TOVE from the Subjects on Panoptes, as they're two separate data resources.)
 
 - 🔒 Protected page
-- Accessible via selecting a Group on Groups Page. (Or via breadcrumb of child pages)
+- Accessible via selecting a Group on Groups Page. (Or via breadcrumb on child pages.)
 - Has pagination.
 - Has sorting:
   - Each column can be sorted ascending/descending.
@@ -163,7 +163,7 @@ Index/listing page. Lists all Subjects belonging to the Group. Or, to be accurat
   - Searching/filtering is done server-side
 
 Additional functionality: **Download Approved Group Data**
-- Clicking on "Download Approved Group Data" on the top opens a modal, which allows users to request _all approved Transcriptions done in 
+- Clicking on "Download Approved Group Data" on the top opens a modal, which allows users to request _all approved Transcriptions_ done in this Group.
 - This sends a request to TOVE to provide a ZIP file in response.
 
 Data sources:
@@ -172,12 +172,12 @@ Data sources:
 - For the "Download Approved Group Data" functionality, there's a separate endpoint on TOVE.
 
 Possible states:
-- Same as Workflows Page, except replace "workflows" with "subjects/transcriptions"
+- Same as Workflows Page, except replace "workflows" with "subjects/transcriptions".
 
 ### Editor (aka Subject Page)
 
 - Path: `/projects/{PROJECT_ID}/workflows/{WORKFLOW_ID}/groups/{GROUP_ID}/subjects/{SUBJECT_ID}/edit` [(🕸️ example)](https://local.zooniverse.org:3000/projects/1764/workflows/3085/groups/12345/subjects/85070/edit)
-- Context: _As an editor (user), I should be able to (1) view a Subject, (2) view the Transcriptions attached to it, and (3) edit the Transcriptions.
+- Context: _As an editor (user), I should be able to (1) view a Subject, (2) view the Transcriptions attached to it, and (3) edit the Transcriptions._
 
 <img width="400" alt="Editor page" src="https://user-images.githubusercontent.com/13952701/185999493-f4390677-720a-4a95-bffe-485c74524019.png" />
 
@@ -195,9 +195,10 @@ Feature-heavy interactive page. Allows the editor to view the Subject and edit t
 - Pulls Aggregations from Caesar.
 - Side note: also pulls Project and Project Roles from Panoptes; and Workflows from TOVE; if necessary.
 
-🕸️❗ Advanced Notes: I'm not 100% certain, but I _think_ this is how the Transcriptions resource works...
+🕸️ Advanced Notes:
+_(❗ I'm not 100% certain, but I think this is how the Transcriptions resource works. @shaunanoordin 20220826)_
 - If a Subject does _not_ have a corresponding Transcription resource on TOVE,
-  - an empty/default Transcription is created on ALICE
+  - an empty/default Transcription is created on ALICE.
   - Aggregated data from Caesar is pulled to populate the empty/default Transcription on ALICE, creating the lines of text the user sees.
   - When a change is made, the Transcription is saved to _(i.e. created on)_ TOVE. 
 - If a Subject _does_ have a corresponding Transcription resource on TOVE,
@@ -211,7 +212,7 @@ Found at the top of the page, adds additional options for the editor (user).
 
 - Shows the "autosave" status of the Transcription. Usually says "All changes saved".
 - User can mark the Transcription as **approved** or otherwise.
-  - Context: an "approved" Transcription indicates that an editor (user) thinks that no further changes are necessary.
+  - Context: an "approved" Transcription indicates that an editor (user) thinks that no further changes are necessary on any of this document's pages.
   - A Transcription that's been approved _can no longer have its contents edited._
   - You can un-approve a Transcription and then continue editing, though. This will prompt a confirmation modal.
 - User can **undo** the most recent content edit. (e.g. rearranging lines of text)
@@ -221,7 +222,7 @@ Found at the top of the page, adds additional options for the editor (user).
   - The ZIP should contain (1) _consensus data,_ which is all the text from the Transcription, flattened into a TXT file
   - Context: the _consensus data_ is useful for libraries/catalogues/etc who aren't interested in how the lines of text are _spatially positioned_ on a page; their database only wants the text on the page to be transcribed and readable.
   - The ZIP should also contain (2) metadata on the Transcription itself (e.g. who approved it), (3) full data on the transcribed lines (i.e. text, spatial position, and confidence level), and (4) the "raw data" JSON of the Transcription. 
-- User can **edit Aggregation Settings,** _if the Transcription isn't approved.
+- User can **edit Aggregation Settings,** _if_ the Transcription _isn't approved._
   - Changing the aggregation settings changes how the aggregated transcribed lines are "calculated" from the groups of individual volunteer-submitted lines. This is an advanced feature.
   - This will also reset any editor-made changes (e.g. addition of additional lines, rearrangement of lines, etc).
 
@@ -239,9 +240,9 @@ Shows the Subject image. On the default layout, appears on the left of the page.
   - Note: assumption is that every Transcription project uses multi-image Subjects. No video or audio file support is available.
 
 🕸️ Possible states:
-- Loading state, with "Loading Subject..." message
-- Error state, with error message
-- Success state, with Subject image visible
+- Loading state, with "Loading Subject..." message.
+- Error state, with error message.
+- Success state, with Subject image visible.
 - ❓ Unconfirmed: what happens when Subject loads, but image file is unavailable?
 - ❓ Quirk: it's possible for the error message to appear ON TOP of a fully loaded Subject image.
 
