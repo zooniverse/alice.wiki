@@ -285,9 +285,11 @@ For Subjects with multiple images (i.e. letters with multiple pages), this secti
 - User can **select** the active page by clicking on the thumbnail. (Panoptes terminology: user can switch the active Subject frame)
 - User can **rearrange** pages by drag-and-dropping.
 - User can **delete** pages.
-- ❓ Need more details: some thumbnails have text like "360º" on them. This has _something_ to do with how the Transcription Lines are oriented. (Left-to-right should be 0º, right-to-left should be 180º, for example.) 
+
+Please see [Anatomy of a Transcription, Dividing a Transcription into pages and slopes](https://github.com/zooniverse/alice/wiki/Anatomy-of-a-Transcription#dividing-a-transcription-into-pages-and-slopes) for additional info on how pages are grouped.
 
 **Additional Notes**
 
 - **Panel resizing:** the size of the Subject Viewer vs the Aggregated Transcriptions Panel can be changed by dragging the "handle" on the dividing bar.
 - **Autosave:** changes to the Transcription are are saved (i.e. written to TOVE) automatically on every data-changing action.
+- **Locking:** when an editor views or edits a Transcription, that Transcription is _locked_ to other editors. This prevents multiple editors from simultaneously viewing/editing the same Subject. Locks expire after a period of idle time.
