@@ -2,6 +2,7 @@ Welcome to the ALICE wiki!
 
 ## Contents
 1. [Introduction](https://github.com/zooniverse/text-editor/wiki/Introduction)
+1. [Overview of Features](https://github.com/zooniverse/alice/wiki/Overview-of-Features) 
 1. [Why "groups" and not "subject sets"?](https://github.com/zooniverse/text-editor/wiki/Why-%22groups%22-and-not-%22subject-sets%22%3F)
 1. [What is the `undoManager`?](https://github.com/zooniverse/text-editor/wiki/What-is-the-undoManager%3F)
 1. [Anatomy of a Transcription](https://github.com/zooniverse/text-editor/wiki/Anatomy-of-a-Transcription)
