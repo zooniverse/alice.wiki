@@ -10,7 +10,7 @@ In summary:
   - [Caesar](https://github.com/zooniverse/caesar) for aggregation data for each Subject (i.e. the submitted transcriptions from volunteers, which the editor then reviews)
 - ALICE requires you to have a very specific user and project setup to make any sense.
 
-Note: this document is written for both technical and non-technical readers. If you're a web developer, look for the 🕸️ symbol for technical details. If you're NOT a dev, feel free to ignore anything marked with the symbol. 
+Note: this document is written for both technical and non-technical readers. If you're a web developer, look for the 🕸️ symbol for technical details. If you're not a dev, feel free to ignore anything marked with the symbol. 
 
 ## Standard User and Project Setup
 
