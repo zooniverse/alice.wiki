@@ -1,4 +1,6 @@
-Hi, welcome! If you're reading this page, you're probably wondering exactly how ALICE functions from a **user's perspective.** Here's a guide of what its features are, so you know how things _should_ work. (Mostly so, if you're a dev, you can tell if something's gone _wrong_ and figure out a fix).
+Hi, welcome! If you're reading this page, you're probably wondering exactly how ALICE functions from a **user's perspective.** Here's a guide of what its features are, so you know how things _should_ work.
+
+(If you're a dev, you can use this document to tell if something's gone _wrong_ and figure out _what_ to fix.)
 
 In summary:
 - ALICE is meant to for "editors" who want _review transcriptions_ submitted by Zooniverse volunteers.
@@ -25,14 +27,16 @@ Note: you may want to see the [ALICE About/Help page](https://alice.zooniverse.o
 
 The Zooniverse user must be set up as follows:
 - The user must be a _member_ of the project.
-  - If you're a developer try to be an **owner** of or **collaborator** on the project to access full functionality.
-  - _(❗ At the moment, I'm not too clear on the differences between access levels. @shaunanoordin 20220822)_
+  - Different roles have different access levels. [(More info here.)](https://github.com/zooniverse/alice/wiki/Introduction)
+  - 🕸️ If you're a developer, try to be an **owner** of or **collaborator** on the project to access full functionality.
 
 For example, on _staging,_ we have the following test user + test project set up:
 - User `zootester1` is a collaborator on "Anti-Slavery Testing" (originally a test project for [Anti-Slavery Manuscripts](https://github.com/zooniverse/anti-slavery-manuscripts))
 - The "Anti-Slavery Testing" project (ID [1764](https://master.pfe-preview.zooniverse.org/lab/1764/?env=staging), slug `wgranger-test/anti-slavery-testing`) is registered on TOVE staging and has several Workflows, Groups (sort of but not quite Subject Sets), and Subjects already indexed. 
 
 As a developer, you can either use the zootester1 user account to test the following features, or add yourself as a collaborator to `wgranger-test/anti-slavery-testing`. (last checked 2022.08.22)
+
+⚠️ Warning: the access levels/privilege/powers of an "Admin" (project owner or collaborator) vs "Editor" (project expert, researcher, moderator, or scientist) vs "Viewer" (project tester) _has not yet been documented._
 
 ## Features (Pages)
 
@@ -78,7 +82,8 @@ Index/listing page. Lists all Projects belonging to the user.
   - Top-right menu, under "Viewer"
   - Breadcrumbs near the top of this page's "child pages" (Workflows Page, etc)
 - Has two separate lists:
-  - A list of "Your Projects" (where you're the owner/collaborator), and a list of "Collaborations" (Where you're the Expert/Researcher/Moderator/Tester. _(I think. @shaunanoordin 20220822)_ )
+  - A list of "Your Projects" (where you're the owner/collaborator)
+  - A list of "Collaborations" (Where you're the Expert/Researcher/Moderator/Tester)
 - Does NOT have pagination.
 
 🕸️ Data sources:
@@ -191,19 +196,18 @@ Feature-heavy interactive page. Allows the editor to view the Subject and edit t
 🕸️ Data sources:
 - Pulls Subject from Panoptes.
 - Pulls Transcriptions from TOVE.
-- 🖊️ Updates Transcriptions **to** TOVE. (PATCH request)
+- 🖊️ Updates Transcriptions **to** TOVE. (PATCH requests, mostly)
 - Pulls Aggregations from Caesar.
 - Side note: also pulls Project and Project Roles from Panoptes; and Workflows from TOVE; if necessary.
 
 🕸️ Advanced Notes:
-_(❗ I'm not 100% certain, but I think this is how the Transcriptions resource works. @shaunanoordin 20220826)_
 - If a Subject does _not_ have a corresponding Transcription resource on TOVE,
   - an empty/default Transcription is created on ALICE.
   - Aggregated data from Caesar is pulled to populate the empty/default Transcription on ALICE, creating the lines of text the user sees.
-  - When a change is made, the Transcription is saved to _(i.e. created on)_ TOVE. 
+  - When a change is made, the Transcription is saved to _(i.e. created on)_ TOVE. _(⚠️ Requires confirmation - somebody please test with a fresh Subject.)_
 - If a Subject _does_ have a corresponding Transcription resource on TOVE,
-  - the Transcription data is downloaded to ALICE.
-  - ❓ Aggregated data from Caesar is... essentially ignored? Because the editor-modified lines of text take precedence?
+  - the Transcription data is pulled to ALICE.
+  - ❓ Aggregated data from Caesar is essentially ignored? Because the editor-modified lines of text take precedence? _(⚠️ Requires confirmation.)_
   - When a change is made, the existing Transcription on TOVE is updated.
 
 **Section: Editor Header**
@@ -246,8 +250,8 @@ Shows the Subject image. On the default layout, appears on the left of the page.
 - Loading state, with "Loading Subject..." message.
 - Error state, with error message.
 - Success state, with Subject image visible.
-- ❓ Unconfirmed: what happens when Subject loads, but image file is unavailable?
-- ❓ Quirk: it's possible for the error message to appear ON TOP of a fully loaded Subject image.
+- Quirk: it's possible for the error message to appear ON TOP of a fully loaded Subject image.
+- Quirk: when a _Subject_ loads, but the _image file(s)_ is unavailable, there's no explicit error message.
 
 **Section: Aggregated Transcriptions Panel**
 
@@ -269,7 +273,7 @@ _Screenshot: Editor page, with a line of text selected. (Line Viewer) Note: the 
 <img width="400" alt="Editor page, with a line of text selected" src="https://user-images.githubusercontent.com/13952701/186746347-a83f1c62-e36f-4cfe-b621-6cb4b47dfb34.png" />
 
 🕸️ Possible states:
-- ⚠️ Questionable. Either (1) you see lines of text, or (2) you see the message "This page does not contain transcription data."
+- ⚠️ Quirk/Questionable. Either (1) you see lines of text, or (2) you see the message "This page does not contain transcription data."
 - The Transcription fetch isn't explicitly monitored for loading/success/error states; the UI just changes (e.g. lines of text suddenly appearing) when data is successfully fetched.
 - As a result, Option 2 might indicate either (a) the Subject has no transcription data, (b) there was a problem fetching the data, or (c) the website is still trying to fetch the data.
 - Note: if the Transcription resource is unavailable (e.g. artificially blocked via dev network editing), the whole page might lock with the _"Subject locked: This subject cannot be accessed because is currently accessing it."_ alert/modal.
@@ -280,8 +284,8 @@ For Subjects with multiple images (i.e. letters with multiple pages), this secti
 
 - User can **select** the active page by clicking on the thumbnail. (Panoptes terminology: user can switch the active Subject frame)
 - User can **rearrange** pages by drag-and-dropping.
-- User can **delete** pages
-- ❓ Need more details: I'm not sure why some thumbnails have text like "360º" on them. This has something to do with how the Transcription Lines are oriented (left-to-right should be 0º, right-to-left should be 180º, for example.) 
+- User can **delete** pages.
+- ❓ Need more details: some thumbnails have text like "360º" on them. This has _something_ to do with how the Transcription Lines are oriented. (Left-to-right should be 0º, right-to-left should be 180º, for example.) 
 
 **Additional Notes**
 
